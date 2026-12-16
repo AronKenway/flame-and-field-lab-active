@@ -1,0 +1,173 @@
+@import "tailwindcss";
+@import "@fontsource/chakra-petch/300.css";
+@import "@fontsource/chakra-petch/400.css";
+@import "@fontsource/chakra-petch/500.css";
+@import "@fontsource/chakra-petch/600.css";
+@import "@fontsource/chakra-petch/700.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+:root {
+  --bg-void: #020508;
+  --cyan-glow: #00ffff;
+  --ice-glow: #7ef9ff;
+  --cobalt-glow: #6c7bff;
+  --flame-glow: #ff6a2b;
+  --ink-silver: #c8d0d6;
+  --ink-bright: #f4f8fb;
+  --font-tech: "Chakra Petch", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Space Mono", "JetBrains Mono", "Microsoft YaHei", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-void);
+  color: var(--ink-bright);
+  font-family: var(--font-tech);
+  overflow-x: hidden;
+}
+
+/* Hide native scrollbar — replaced by Active Theory's minimalist floating white thumb */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+.font-tech {
+  font-family: var(--font-tech);
+}
+
+.font-hud {
+  font-family: var(--font-mono);
+}
+
+/* Subtle organic sensor film grain across the nocturnal WebGL stage */
+.at-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+}
+
+/* Top-right Active Theory glowing capsule pill */
+.at-nav-pill {
+  background: rgba(4, 10, 14, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 12px 32px -6px rgba(0, 255, 255, 0.22),
+    0 0 24px -4px rgba(126, 249, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: border-color 280ms ease, box-shadow 280ms ease;
+}
+.at-nav-pill:hover {
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 14px 36px -4px rgba(0, 255, 255, 0.34),
+    0 0 28px -2px rgba(126, 249, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.at-nav-item {
+  color: #c6d0d6;
+  letter-spacing: 0.14em;
+  transition: color 220ms ease, text-shadow 220ms ease;
+}
+.at-nav-item:hover,
+.at-nav-item[data-active="true"] {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.85), 0 0 22px rgba(0, 255, 255, 0.45);
+}
+
+/* Signature bottom-left HUD -> filter links with Active Theory slide-right easing */
+.at-hud-link {
+  color: rgba(212, 224, 232, 0.78);
+  transition: transform 360ms cubic-bezier(0.17, 0.4, 0.02, 0.99), color 220ms ease, text-shadow 220ms ease;
+}
+.at-hud-link:hover,
+.at-hud-link[data-active="true"] {
+  color: #ffffff;
+  transform: translateX(10px);
+  text-shadow: 1px 0 6px rgba(255, 255, 255, 0.92), 0 0 16px rgba(0, 255, 255, 0.45);
+}
+
+/* Frosted refractive 3D showcase glass card */
+.at-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 28, 36, 0.72) 0%,
+    rgba(7, 13, 20, 0.82) 55%,
+    rgba(18, 22, 38, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.85),
+    0 0 42px -12px rgba(0, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.at-glass-card:hover {
+  border-color: rgba(126, 249, 255, 0.55);
+  box-shadow:
+    0 34px 90px -18px rgba(0, 0, 0, 0.92),
+    0 0 54px -10px rgba(0, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+/* Terminal cyan blinking block cursor */
+@keyframes atCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.at-cursor-blink {
+  animation: atCursorBlink 1.05s steps(1, end) infinite;
+}
+
+/* Liquid-shatter dissolve feel for Contact backdrop */
+@keyframes atContactIn {
+  0% {
+    opacity: 0;
+    filter: blur(16px) contrast(1.4);
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) contrast(1);
+    transform: scale(1);
+  }
+}
+.at-contact-enter {
+  animation: atContactIn 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle horizontal slit-scan shimmer inside modal cards */
+@keyframes atScanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(420%); }
+}
+.at-scanline {
+  animation: atScanline 6.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-cursor-blink,
+  .at-scanline,
+  .at-contact-enter {
+    animation: none !important;
+  }
+}
